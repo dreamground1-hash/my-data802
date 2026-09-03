@@ -43,28 +43,30 @@ try:
     )
 
     # 숫자형 기온 데이터의 요약통계
-    summary = df[["평균기온", "최저기온", "최고기온"]].describe().T
+summary = df[["평균기온", "최저기온", "최고기온"]].describe().T
 
-    summary = summary.rename(
-        columns={
-            "count": "개수",
-            "mean": "평균",
-            "std": "표준편차",
-            "min": "최소",
-            "25%": "1사분위수",
-            "50%": "중앙값",
-            "75%": "3사분위수",
-            "max": "최대"
-        }
-    )
+summary = summary.rename(
+    columns={
+        "count": "개수",
+        "mean": "평균",
+        "std": "표준편차",
+        "min": "최소",
+        "25%": "1사분위수",
+        "50%": "중앙값",
+        "75%": "3사분위수",
+        "max": "최대"
+    }
+)
 
-    summary = summary.round(2)
+summary = summary.round(2)
 
-    st.dataframe(
-        summary,
-        use_container_width=True
-    )
+# 행과 열 바꾸기
+summary = summary.T
 
+st.dataframe(
+    summary,
+    use_container_width=True
+)
     # ==================================================
     # 2. 데이터 기본 정보
     # ==================================================
